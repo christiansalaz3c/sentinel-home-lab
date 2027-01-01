@@ -1,0 +1,9 @@
+// Who was given new permissions, and which role?
+AzureActivity
+| where TimeGenerated > ago(1d)
+| where OperationNameValue endswith "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE"
+| extend GrantedRoleId = extract(@"roleDefinitions/([0-9a-fA-F-]{36})", 1, tostring(Properties))
+| extend GrantedTo = extract(@"PrincipalId[^0-9a-fA-F]+([0-9a-fA-F-]{36})", 1, tostring(Properties))
+| where isnotempty(GrantedRoleId)
+| project TimeGenerated, Caller, CallerIpAddress, GrantedTo, GrantedRoleId, ResourceGroup
+| sort by TimeGenerated desc

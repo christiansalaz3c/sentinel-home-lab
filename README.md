@@ -22,7 +22,7 @@ Queries from my Microsoft Sentinel home lab.
 
 **Question:** Who was given permissions in the last day, and which role was granted? Permissions are at the forefront of IT Security. Any permissions granted are important to monitor because each user should have the least access they need, especially when the role is as powerful as Owner.
 
-**What I found:** A role assignment I granted to myself: I granted Reader access to myself on a test Resource Group. The query shows who granted it, who received it, and the correlating roleDefinitionId.
+**What I found:** A role assignment I granted to myself: I granted Reader access to myself on a test Resource Group. The query shows who granted it, who received it, and the correlating `roleDefinitionId`.
 
 **What I'd check next:** The query shows the request I made, not whether it succeeded, so I'd look for a correlating success event. If I didn't recognize the access granted, I'd check the `GrantedTo` field, confirm the change was approved, and check what actions were performed by that account afterward.
 

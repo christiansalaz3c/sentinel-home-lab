@@ -1,0 +1,5 @@
+AzureActivity
+| where TimeGenerated > ago(2h)
+| where OperationNameValue has "ROLEASSIGNMENTS"
+| project TimeGenerated, OperationNameValue, ActivityStatusValue
+| sort by TimeGenerated desc

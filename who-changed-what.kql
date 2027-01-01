@@ -1,0 +1,7 @@
+// Who changed what in my Azure subscription in the last day?
+
+AzureActivity
+| where TimeGenerated > ago(1d)
+| where ActivityStatusValue == "Success"
+| project TimeGenerated, Caller, OperationNameValue, ResourceGroup
+| sort by TimeGenerated desc
